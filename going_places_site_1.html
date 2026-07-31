@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOING PLACES — Girlfriends Women's Conference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#FBE6E8; --blush2:#F6D3D8; --rose:#E38C8C; --coral:#DE7F6E;
+    --rosegold:#C08497; --berry:#8A4A63; --plum:#6E3B54;
+    --cream:#FFF8F4; --gold:#D8A15A; --sage:#9CBAB0; --ink:#5b4249; --muted:#9a7d85;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Work Sans',sans-serif; color:var(--ink); background:var(--cream); line-height:1.6;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+  .eyebrow{font-family:'Dancing Script',cursive; color:var(--coral); font-size:30px; font-weight:700;}
+  h2.sec{font-family:'Playfair Display',serif; color:var(--plum); font-size:40px; font-weight:800;
+         line-height:1.1; margin:6px 0 14px;}
+  .lead{font-family:'Cormorant Garamond',serif; font-size:21px; color:var(--berry); max-width:720px;}
+  .btn{display:inline-block; border:none; cursor:pointer; font-family:'Work Sans'; font-weight:700;
+       text-transform:uppercase; letter-spacing:1.5px; font-size:14px; text-decoration:none;
+       padding:15px 34px; border-radius:34px; transition:.2s;}
+  .btn.pri{background:linear-gradient(135deg,var(--coral),var(--rose)); color:#fff;
+           box-shadow:0 10px 24px rgba(222,127,110,.4);}
+  .btn.ghost{background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.8);}
+  .btn.dark{background:linear-gradient(135deg,var(--berry),var(--rosegold)); color:#fff;}
+
+  /* NAV */
+  nav{position:sticky; top:0; z-index:50; background:rgba(255,248,244,.9); backdrop-filter:blur(8px);
+      border-bottom:1px solid #f0d9dd;}
+  nav .row{display:flex; align-items:center; justify-content:space-between; height:70px;}
+  .brand{font-family:'Playfair Display',serif; font-weight:800; color:var(--plum); font-size:22px; letter-spacing:1px;}
+  .brand small{color:var(--rosegold);}
+  .links{display:flex; gap:30px; align-items:center;}
+  .links a{color:var(--berry); text-decoration:none; font-weight:500; font-size:15px;}
+  .links a:hover{color:var(--coral);}
+  .links .btn{padding:11px 24px; font-size:12.5px;}
+
+  /* HERO */
+  .hero{position:relative; overflow:hidden; text-align:center; color:var(--plum);
+        background:radial-gradient(130% 120% at 50% -10%, #ffeef1 0, #f7d9de 45%, #e9bccb 100%);
+        padding:78px 0 92px;}
+  .hero .stamp{position:absolute; border:2.5px dashed var(--rose); color:var(--rose); opacity:.3;
+    border-radius:50%; width:130px; height:130px; display:flex; align-items:center; justify-content:center;
+    text-align:center; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1px;
+    line-height:1.3; transform:rotate(-12deg);}
+  .hero h1{font-family:'Playfair Display',serif; font-weight:900; font-size:104px; line-height:.9;
+           letter-spacing:2px; margin:8px 0 2px;}
+  .hero h1 .pl{display:block; color:var(--rosegold);}
+  .hero .tagline{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:26px; color:var(--berry); margin-top:8px;}
+  .hero .meta{margin:22px 0 8px; font-size:18px; font-weight:600; color:var(--plum); letter-spacing:.5px;}
+  .hero .meta .dot{color:var(--coral); margin:0 10px;}
+  .hero .place{color:var(--muted); font-size:15px; letter-spacing:1px; text-transform:uppercase;}
+  .hero .cta-row{margin-top:30px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .hero .btn.ghost{color:var(--berry); border-color:var(--rosegold);}
+
+  section{padding:74px 0;}
+  .center{text-align:center;} .center .lead{margin:0 auto;}
+
+  /* INTRO ribbon */
+  .intro{background:var(--cream);}
+  .intro .verse{font-family:'Cormorant Garamond',serif; font-style:italic; font-size:26px; color:var(--rosegold);
+    max-width:760px; margin:18px auto 0; line-height:1.4;}
+  .intro .verse cite{display:block; font-style:normal; font-size:15px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--coral); margin-top:12px; font-family:'Work Sans'; font-weight:600;}
+
+  /* FEATURES */
+  .features{background:linear-gradient(180deg,#fff5f0, #fdeef0);}
+  .fgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:38px;}
+  .fcard{background:#fff; border:1px solid var(--blush2); border-radius:22px; padding:30px 26px;
+    box-shadow:0 10px 26px rgba(200,132,151,.14); text-align:center;}
+  .fcard .ic{font-size:38px;}
+  .fcard h3{font-family:'Playfair Display',serif; color:var(--plum); font-size:22px; margin:12px 0 8px;}
+  .fcard p{font-size:15px; color:#7a6069;}
+  .fcard.wide{grid-column:1 / -1; text-align:left; display:flex; align-items:center; gap:24px; color:#fff; border:none;
+    background:linear-gradient(135deg,var(--berry),var(--rosegold));}
+  .fcard.wide .ic{font-size:52px;} .fcard.wide h3{color:#ffe9d6;} .fcard.wide p{color:#fbe7ec; font-size:16px;}
+
+  /* SCHEDULE */
+  .sched{background:var(--cream);}
+  .days{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:38px;}
+  .day{background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 10px 26px rgba(200,132,151,.14); border:1px solid var(--blush2);}
+  .day .head{background:linear-gradient(135deg,var(--rose),var(--coral)); color:#fff; padding:20px 24px;}
+  .day .head .d{font-family:'Dancing Script',cursive; font-size:26px; font-weight:700;}
+  .day .head .dt{font-family:'Playfair Display',serif; font-size:23px; font-weight:800;}
+  .day ul{list-style:none; padding:18px 24px 24px;}
+  .day li{padding:9px 0; border-bottom:1px dashed #efd7dc; font-size:14.5px;}
+  .day li:last-child{border-bottom:none;}
+  .day li b{color:var(--coral); font-weight:700; display:block; font-size:12px; letter-spacing:1px; text-transform:uppercase;}
+  .day li span{color:var(--berry); font-weight:500;}
+
+  /* SPEAKERS */
+  .speakers{background:linear-gradient(180deg,#fdeef0,#fff5f0);}
+  .sgrid{display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:38px;}
+  .spk{background:#fff; border-radius:22px; padding:28px; display:flex; gap:22px; align-items:center;
+    box-shadow:0 10px 26px rgba(200,132,151,.14); border:1px solid var(--blush2);}
+  .spk .ph{width:120px; height:120px; border-radius:50%; flex-shrink:0;
+    background:linear-gradient(135deg,var(--blush2),var(--rosegold)); display:flex; align-items:center;
+    justify-content:center; font-family:'Playfair Display',serif; font-size:40px; color:#fff; font-weight:800;
+    border:4px solid #fff; box-shadow:0 6px 16px rgba(138,74,99,.25);}
+  .spk h3{font-family:'Playfair Display',serif; color:var(--plum); font-size:24px;}
+  .spk .role{color:var(--coral); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:1.5px; margin:2px 0 8px;}
+  .spk p{font-size:14.5px; color:#7a6069;}
+  .spk .mc{font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--berry); font-size:17px; margin-top:6px;}
+  .lineup-label{font-family:'Dancing Script',cursive; color:var(--coral); font-size:26px; font-weight:700; margin-top:52px;}
+  .lineup{display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:26px;}
+  .spkmini{background:#fff; border:1px solid var(--blush2); border-radius:20px; padding:22px 14px;
+    box-shadow:0 8px 20px rgba(200,132,151,.12);}
+  .spkmini .ph{width:96px; height:96px; border-radius:50%; margin:0 auto 12px;
+    display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif;
+    font-size:32px; color:#fff; font-weight:800; border:4px solid #fff; box-shadow:0 6px 14px rgba(138,74,99,.22);}
+  .spkmini h4{font-family:'Playfair Display',serif; color:var(--plum); font-size:18px; line-height:1.2;}
+  .spkmini .role{color:var(--coral); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:1.5px; margin-top:4px;}
+  @media(max-width:900px){ .lineup{grid-template-columns:repeat(2,1fr);} }
+
+  /* PASSPORT feature band */
+  .pband{background:radial-gradient(120% 130% at 80% 20%, #f7d9de, #e9bccb); }
+  .pband .row{display:flex; align-items:center; gap:50px;}
+  .pband .txt{flex:1;}
+  .pband .book{width:250px; height:320px; flex-shrink:0; border-radius:16px; position:relative;
+    background:linear-gradient(150deg,var(--berry),var(--plum)); box-shadow:0 24px 50px rgba(110,59,84,.45);
+    transform:rotate(-5deg);}
+  .pband .book::after{content:""; position:absolute; inset:14px; border:1.5px solid rgba(216,161,90,.6); border-radius:8px;}
+  .pband .book .globe{position:absolute; top:50%; left:50%; transform:translate(-50%,-60%); text-align:center; color:var(--gold);}
+  .pband .book .globe .g{font-size:64px;}
+  .pband .book .globe .t{font-family:'Playfair Display',serif; letter-spacing:3px; font-size:15px; margin-top:8px; color:#f3e2c9;}
+  .pband .book .globe .t2{font-family:'Dancing Script',cursive; font-size:20px; color:var(--gold);}
+
+  /* TICKETS */
+  .tickets{background:var(--cream);}
+  .tgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:38px; align-items:stretch;}
+  .tier{background:#fff; border:1px solid var(--blush2); border-radius:22px; padding:30px 26px; text-align:center;
+    box-shadow:0 10px 26px rgba(200,132,151,.12); display:flex; flex-direction:column;}
+  .tier.feat{border:2px solid var(--coral); transform:scale(1.03);}
+  .tier .badge{font-size:12px; text-transform:uppercase; letter-spacing:2px; color:var(--coral); font-weight:700;}
+  .tier h3{font-family:'Playfair Display',serif; color:var(--plum); font-size:26px; margin:6px 0;}
+  .tier .price{font-family:'Playfair Display',serif; font-size:40px; color:var(--rosegold); font-weight:800;}
+  .tier .price small{font-size:15px; color:var(--muted); font-weight:400;}
+  .tier ul{list-style:none; padding:16px 0 22px; text-align:left; flex:1;}
+  .tier li{padding:7px 0; font-size:14px; color:#7a6069; border-bottom:1px dashed #f0dde1;}
+  .tier li::before{content:"♡ "; color:var(--rose);}
+  .tier .btn{width:100%;}
+  .tnote{text-align:center; color:var(--muted); font-size:13px; margin-top:20px; font-style:italic;}
+
+  /* FINAL CTA */
+  .final{background:linear-gradient(135deg,var(--coral),var(--rose)); color:#fff; text-align:center;}
+  .final h2{font-family:'Playfair Display',serif; font-size:46px; font-weight:900; line-height:1.05;}
+  .final p{font-family:'Cormorant Garamond',serif; font-size:22px; margin:14px auto 26px; max-width:600px; opacity:.95;}
+  .final .btn.pri{background:#fff; color:var(--coral);}
+  .final .hash{font-family:'Dancing Script',cursive; font-size:30px; margin-top:26px; opacity:.95;}
+
+  /* FOOTER */
+  footer{background:var(--plum); color:#f3dde4; padding:52px 0 30px;}
+  footer .cols{display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap;}
+  footer .brand{color:#fff;}
+  footer h4{color:var(--gold); font-size:13px; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;}
+  footer a{color:#f3dde4; text-decoration:none; display:block; font-size:14px; margin-bottom:7px;}
+  footer a:hover{color:#fff;}
+  footer .fine{border-top:1px solid rgba(255,255,255,.15); margin-top:34px; padding-top:20px; font-size:12.5px; color:#d5b9c5; text-align:center;}
+
+  .note{background:#fbeef0; border:1px dashed var(--rose); color:var(--berry); font-size:13px;
+    text-align:center; padding:10px; font-family:'Work Sans';}
+</style>
+</head>
+<body>
+
+  <div class="note">↓ Front-page mockup — each block below maps to a Squarespace “Section.” Swap the placeholder photos, prices &amp; button links.</div>
+
+  <!-- NAV -->
+  <nav><div class="wrap row">
+    <div class="brand">GOING PLACES <small>♡</small></div>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#register" class="btn pri">Register</a>
+    </div>
+  </div></nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="stamp" style="top:60px; left:60px;">Now<br>Boarding</div>
+    <div class="stamp" style="bottom:70px; right:70px; transform:rotate(10deg); border-color:var(--gold); color:var(--gold);">Cleared<br>for<br>Takeoff ✿</div>
+    <div class="wrap">
+      <div class="eyebrow">✦ Girlfriends Women's Conference ✦</div>
+      <h1>GOING<span class="pl">PLACES</span></h1>
+      <div class="tagline">Pack your heels, sis — it's time to move ♡</div>
+      <div class="meta">Thursday – Saturday <span class="dot">·</span> October 8–10, 2026</div>
+      <div class="place">Influence Church · St. Louis, MO</div>
+      <div class="cta-row">
+        <a href="#register" class="btn pri">Reserve Your Seat</a>
+        <a href="#about" class="btn ghost">See the Journey</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="intro center" id="about">
+    <div class="wrap">
+      <div class="eyebrow">Welcome, Traveler</div>
+      <h2 class="sec">You were never meant to stay here.</h2>
+      <p class="lead">Some of us have been circling the same gate for years — same struggle, same fear, same “someday.” <b>GOING PLACES</b> is three days to stop circling and step into the destiny God's been preparing. Worship, real teaching, breakout sessions, master classes, and a night under the stars — plus a keepsake passport to journal every step of the journey.</p>
+      <p class="verse">“The Lord said, ‘Go… to the land I will show you.’”<cite>Genesis 12:1</cite></p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features center">
+    <div class="wrap">
+      <div class="eyebrow">Your Itinerary</div>
+      <h2 class="sec">What's waiting for you</h2>
+      <div class="fgrid">
+        <div class="fcard"><div class="ic">📖</div><h3>Your Passport</h3><p>Every traveler gets a keepsake passport — journal each session and collect a pretty stamp at every stop. Fill it up for a shot at the grand prize.</p></div>
+        <div class="fcard"><div class="ic">✨</div><h3>First Class</h3><p>Two master classes with Pastor Rochelle &amp; Pastor Darnell — the richest, most personal teaching of the weekend.</p></div>
+        <div class="fcard"><div class="ic">🌸</div><h3>Excursions</h3><p>Breakout sessions for every traveler — purpose, healing, friendship, dreams &amp; wellness. Pick your own stops.</p></div>
+        <div class="fcard wide"><div class="ic">🌙</div><div><h3>Under the Stars — Friday Night on the Lawn</h3><p>Our signature social: string lights, worship, sweet treats &amp; your girlfriends. The night you'll be talking about all year long.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="sched center" id="schedule">
+    <div class="wrap">
+      <div class="eyebrow">Three Days, One Journey</div>
+      <h2 class="sec">The flight plan</h2>
+      <div class="days">
+        <div class="day">
+          <div class="head"><div class="d">Departure</div><div class="dt">Thursday, Oct 8</div></div>
+          <ul>
+            <li><b>6:00 PM</b><span>First Class — Master Class (bonus)</span></li>
+            <li><b>7:00 PM</b><span>Main Session — Opening Night</span></li>
+            <li><b>8:30 PM</b><span>Dessert &amp; Mingle</span></li>
+          </ul>
+        </div>
+        <div class="day">
+          <div class="head"><div class="d">The Journey</div><div class="dt">Friday, Oct 9</div></div>
+          <ul>
+            <li><b>10 AM – 2 PM</b><span>Excursions &amp; Lunch</span></li>
+            <li><b>6:00 PM</b><span>First Class — Master Class</span></li>
+            <li><b>7:00 PM</b><span>Main Session</span></li>
+            <li><b>8:30 PM</b><span>Under the Stars on the Lawn</span></li>
+          </ul>
+        </div>
+        <div class="day">
+          <div class="head"><div class="d">Arrival</div><div class="dt">Saturday, Oct 10</div></div>
+          <ul>
+            <li><b>9 AM – 1 PM</b><span>Excursions &amp; Brunch</span></li>
+            <li><b>1:15 PM</b><span>Closing Session</span></li>
+            <li><b>2:00 PM</b><span>Cleared for Takeoff — Sending</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEAKERS -->
+  <section class="speakers center" id="speakers">
+    <div class="wrap">
+      <div class="eyebrow">Your Hosts</div>
+      <h2 class="sec">Meet the pastors</h2>
+      <div class="sgrid">
+        <div class="spk">
+          <div class="ph">RW</div>
+          <div style="text-align:left;">
+            <h3>Pastor Rochelle West</h3>
+            <div class="role">Host Pastor</div>
+            <p>Leading the room with heart and vision.</p>
+            <div class="mc">Master Class: “Order My Steps: Living Led, Not Driven”</div>
+          </div>
+        </div>
+        <div class="spk">
+          <div class="ph">DW</div>
+          <div style="text-align:left;">
+            <h3>Pastor Darnell West</h3>
+            <div class="role">Host Pastor</div>
+            <p>A word of honor, clarity &amp; covering.</p>
+            <div class="mc">Master Class: “The Assignment: Carrying Purpose Without Losing Yourself”</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lineup-label">✦ Plus our beautiful lineup of speakers ✦</div>
+      <div class="lineup">
+        <div class="spkmini"><div class="ph" style="background:linear-gradient(135deg,#E38C8C,#C08497);">KP</div><h4>Kerri Pomarolli</h4><div class="role">Speaker</div></div>
+        <div class="spkmini"><div class="ph" style="background:linear-gradient(135deg,#DE7F6E,#C08497);">KG</div><h4>Kahli Gerken</h4><div class="role">Speaker</div></div>
+        <div class="spkmini"><div class="ph" style="background:linear-gradient(135deg,#C08497,#8A4A63);">MK</div><h4>Miki King</h4><div class="role">Speaker</div></div>
+        <div class="spkmini"><div class="ph" style="background:linear-gradient(135deg,#E38C8C,#DE7F6E);">SA</div><h4>Sarah Abeyta</h4><div class="role">Speaker</div></div>
+        <div class="spkmini"><div class="ph" style="background:linear-gradient(135deg,#C08497,#E38C8C);">MW</div><h4>Melissa Watkins</h4><div class="role">Speaker</div></div>
+        <div class="spkmini"><div class="ph" style="background:linear-gradient(135deg,#8A4A63,#C08497);">YB</div><h4>Yonnie Black</h4><div class="role">Speaker</div></div>
+        <div class="spkmini"><div class="ph" style="background:linear-gradient(135deg,#DE7F6E,#E38C8C);">JC</div><h4>Jean Criddle</h4><div class="role">Speaker</div></div>
+        <div class="spkmini"><div class="ph" style="background:linear-gradient(135deg,#C08497,#DE7F6E);">KL</div><h4>Kacie Long</h4><div class="role">Speaker</div></div>
+        <div class="spkmini"><div class="ph" style="background:linear-gradient(135deg,#E38C8C,#8A4A63);">JP</div><h4>Jazmine Porter</h4><div class="role">Speaker</div></div>
+        <div class="spkmini"><div class="ph" style="background:linear-gradient(135deg,#C08497,#8A4A63);">DA</div><h4>Debra Arnold</h4><div class="role">Speaker</div></div>
+        <div class="spkmini"><div class="ph" style="background:linear-gradient(135deg,#DE7F6E,#C08497);">TB</div><h4>Tonya Banks</h4><div class="role">Speaker</div></div>
+        <div class="spkmini"><div class="ph" style="background:linear-gradient(135deg,#E38C8C,#C08497);">AY</div><h4>Alison Yates</h4><div class="role">Speaker</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PASSPORT BAND -->
+  <section class="pband">
+    <div class="wrap row" style="display:flex;">
+      <div class="book"><div class="globe"><div class="g">🌍</div><div class="t">GOING PLACES</div><div class="t2">my passport</div></div></div>
+      <div class="txt">
+        <div class="eyebrow">The Keepsake</div>
+        <h2 class="sec">Collect every stamp along the way.</h2>
+        <p class="lead">Your passport is your journal, your keepsake, and your adventure map. Get it stamped at every session, breakout, and the lawn social — journal what God is speaking, gather your girlfriends' info, and fill it up. Complete your passport by Saturday and you're entered to win the grand-prize giveaway.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKETS -->
+  <section class="tickets center" id="tickets">
+    <div class="wrap">
+      <div class="eyebrow">Book Your Trip</div>
+      <h2 class="sec">Reserve your seat</h2>
+      <div class="tgrid">
+        <div class="tier">
+          <div class="badge">Main Cabin</div>
+          <h3>Full Weekend</h3>
+          <div class="price">$00<small> /woman</small></div>
+          <ul><li>All main sessions</li><li>Both master classes</li><li>All excursions</li><li>Keepsake passport &amp; carry-on</li></ul>
+          <a href="#register" class="btn dark">Choose</a>
+        </div>
+        <div class="tier feat">
+          <div class="badge">First Class ✦ Popular</div>
+          <h3>VIP Weekend</h3>
+          <div class="price">$00<small> /woman</small></div>
+          <ul><li>Everything in Main Cabin</li><li>Reserved front seating</li><li>Premium carry-on gift</li><li>First Class reception</li></ul>
+          <a href="#register" class="btn pri">Choose</a>
+        </div>
+        <div class="tier">
+          <div class="badge">Girlfriends Getaway</div>
+          <h3>Table of 6</h3>
+          <div class="price">$00<small> /group</small></div>
+          <ul><li>Six full-weekend passes</li><li>Sit together all weekend</li><li>Best value for your crew</li><li>Group check-in</li></ul>
+          <a href="#register" class="btn dark">Choose</a>
+        </div>
+      </div>
+      <p class="tnote">Early-bird “Advance Purchase” pricing ends 4 weeks out · Lawn-night-only tickets available for the community.</p>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" id="register">
+    <div class="wrap">
+      <h2>Girlfriends, it's time to move.</h2>
+      <p>Grab five of your favorite people and come find out where God's taking you. Doors close when seats fill — don't watch your girlfriends leave without you.</p>
+      <a href="#" class="btn pri">Register Today</a>
+      <div class="hash">#GoingPlaces2026</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div style="max-width:280px;">
+          <div class="brand" style="font-family:'Playfair Display',serif; font-weight:800; font-size:24px; letter-spacing:1px;">GOING PLACES</div>
+          <p style="font-size:14px; margin-top:10px; color:#e6cdd6;">Girlfriends Women's Conference · A journey of faith, purpose &amp; destiny.</p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <a>Influence Church</a>
+          <a>6010 Kerth Road</a>
+          <a>St. Louis, MO 63128</a>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#about">About</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#speakers">Speakers</a>
+          <a href="#tickets">Tickets</a>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <a>Instagram</a>
+          <a>Facebook</a>
+          <a>#GoingPlaces2026</a>
+        </div>
+      </div>
+      <div class="fine">© 2026 Influence Church · Going Places: Girlfriends Women's Conference · October 8–10, 2026</div>
+    </div>
+  </footer>
+
+</body>
+</html>
